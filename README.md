@@ -1,723 +1,1191 @@
+
+<div align="center">
+
 # TechyHR One
 
-**AI-Native Enterprise Human Capital Management & Customer Experience Platform**
+### Enterprise AI-Native HRMS, Customer Support & Intelligent Automation Platform
 
-**A product of Techy Fellow Limited**
+**One Unified Platform for People, Customers, AI Agents, Voice Communication, and Business Operations**
 
-> **Project status:** Architecture and product planning. This repository is the starting point for implementation. Features, APIs, integrations, production deployments, certifications, uptime targets and compliance claims described below are **planned requirements**, not existing or verified capabilities.
+[![Platform](https://img.shields.io/badge/Platform-Enterprise%20SaaS-2563EB?style=for-the-badge)](#)
+[![Architecture](https://img.shields.io/badge/Architecture-Multi--Tenant-0F766E?style=for-the-badge)](#architecture)
+[![AI](https://img.shields.io/badge/AI-Agentic%20Workflows-7C3AED?style=for-the-badge)](#ai-agents--intelligent-automation)
+[![Backend](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge)](#technology-stack)
+[![Frontend](https://img.shields.io/badge/Frontend-React-149ECA?style=for-the-badge)](#technology-stack)
+[![Database](https://img.shields.io/badge/Database-PostgreSQL-336791?style=for-the-badge)](#technology-stack)
 
-**Tagline:** One Platform. People, Service & Intelligence.
+**[Overview](#overview) • [Features](#core-platform-modules) • [Architecture](#architecture) • [Technology](#technology-stack) • [Getting Started](#getting-started) • [Security](#security--tenant-isolation)**
 
----
-
-## Contents
-
-1. Vision and product scope
-2. Product pillars and editions
-3. User experiences and personas
-4. Enterprise HCM modules
-5. Customer support, CRM and contact center modules
-6. Shared AI agent platform
-7. End-to-end business workflows
-8. High-level system architecture
-9. Domain boundaries and canonical data model
-10. Technology decisions
-11. Hybrid SaaS and dedicated enterprise deployment
-12. Security, privacy and AI governance
-13. Communication infrastructure
-14. Reliability, performance and observability
-15. Integrations and extensibility
-16. UX, localization and accessibility
-17. Proposed repository organization
-18. Engineering and release roadmap
-19. Test strategy and acceptance gates
-20. Business model and product boundaries
-21. Development principles and contribution guidance
-22. Current status and next steps
+</div>
 
 ---
 
-## Official product UI/UX design
+## Overview
 
-**Selected:** Modern Enterprise Light UI with Techy Cyan `#16C2FF`. The [Enterprise UI/UX Design System](docs/design/01-enterprise-ui-design-system.md) defines the visual tokens, layout rules, HRMS/CX/AI workspaces, responsive behavior, accessibility, component library and implementation acceptance criteria.
+**TechyHR One** is an enterprise-oriented, AI-native business operations platform that brings together Human Resource Management, Customer Relationship Management, omnichannel customer support, AI agents, intelligent voice communication, workflow automation, and operational analytics within a unified SaaS architecture.
 
----
+The platform is designed to support organizations through a common administrative interface, centralized identity and access management, tenant-aware business services, and extensible AI capabilities.
 
-## Easy Company Onboarding: Integrations & HR Policies
+TechyHR One combines traditional enterprise software with agentic AI systems to improve productivity, streamline communication, automate repetitive operations, and maintain appropriate human oversight.
 
-**Approved no-code product requirements:** TechyHR One must make company onboarding practical for administrators without coding expertise.
+### Platform Objectives
 
-| Module | Default user journey | Engineering specification |
-| --- | --- | --- |
-| Enterprise Integration Hub | Choose App → Authorize → Choose Data → Preview/Test → Activate | [No-Code Enterprise Integration Hub](docs/architecture/05-no-code-integration-hub.md) |
-| Company Policy Hub | Upload/Create Policy → Set Audience → Review/Approve → Publish → Employees Ask AI | [Company Policy Hub](docs/product/01-company-policy-hub.md) |
-
-- **Integration Hub:** supported connectors for existing HRMS/payroll/ERP/CRM/e-commerce/SSO/communications, a guided configuration wizard, safe read-only defaults, field mapping, reconciliation, monitoring and optional custom API/CSV paths. One-click authorization depends on vendor support and enterprise approvals.
-- **Company Policy Hub:** every enterprise can upload PDF/DOCX/TXT or write policies, select audience/legal entity/locale, manage approval and effective-dated versions, track acknowledgments and enable permission-scoped source-cited AI policy answers.
-- **Critical distinction:** AI may use an approved policy as knowledge, but uploading a policy **does not** automatically change executable leave, pay or employment rules. Such changes require separately reviewed deterministic configuration.
-- **AI operations:** the adaptive Master/Executor/Verifier design routes simple policy questions through Agent 1 only, and engages additional agents for multistep actions or verification as needed; sensitive cases escalate to authorized humans.
-- These are product specifications, **not implemented integrations or policy features**.
+- Unify HR management and customer support operations.
+- Enable multi-tenant SaaS and dedicated enterprise deployment models.
+- Automate administrative workflows using AI agents.
+- Provide centralized communication across supported customer channels.
+- Integrate AI-powered voice conversations with SIP infrastructure.
+- Support human-in-the-loop decision-making and escalation.
+- Maintain tenant isolation, role-based access control, and auditable operations.
+- Provide a modular foundation for enterprise integrations and future expansion.
 
 ---
 
-## Detailed architecture documentation
+## Core Platform Modules
 
-The following versioned engineering blueprints expand this overview and define **proposed** system boundaries, data models, agent execution and deployment controls:
+### 1. Human Resource Management System (HRMS)
 
-| Architecture document | Coverage |
-| --- | --- |
-| [Full System Architecture](docs/architecture/01-system-architecture.md) | HCM + CX platform topology, bounded contexts, APIs, events, workflows, tenant-to-contact-center integration |
-| [Database & Data Governance](docs/architecture/02-database-architecture.md) | PostgreSQL topology, conceptual schemas, ER diagrams, effective dating, payroll integrity, RLS, RAG isolation, backup |
-| [AI Agent Architecture](docs/architecture/03-ai-agent-architecture.md) | Agent catalog, orchestration, tool permissions, human approval, voice AI, RAG, threat model, evaluation |
-| [Deployment, Security & Operations](docs/architecture/04-deployment-security-operations.md) | Shared/dedicated cells, zero trust, SIP/WebRTC, CI/CD, monitoring, SLOs, disaster recovery, release gates |
-| [No-Code Integration Hub](docs/architecture/05-no-code-integration-hub.md) | Supported connectors, secure guided setup, mapping, synchronization, authority and reconciliation |
+The HRMS domain provides a foundation for managing employees, organizational structures, and workforce operations.
 
-All architecture diagrams are Mermaid in Markdown and should render on GitHub. **These documents describe designs to implement; they do not mean the services are already running.**
+**Functional Areas**
+
+- Employee information management
+- Employee profiles and employment records
+- Organizational departments and reporting structures
+- Roles and access permissions
+- Attendance and time management
+- Leave and holiday management
+- Employee onboarding and offboarding
+- Workforce administration
+- HR document workflows
+- Company policies and internal knowledge
+- HR reporting and operational dashboards
+- AI-assisted HR queries and workflow support
+
+The HRMS architecture supports centralized administrative control while respecting organization and tenant boundaries.
+
+### 2. Customer Relationship Management (CRM)
+
+The customer management domain provides a unified interface for organizing external contacts, service relationships, and customer interactions.
+
+**Functional Areas**
+
+- Customer and contact profiles
+- Customer interaction history
+- Conversation tracking
+- Customer service records
+- Customer support context
+- Ticket and case relationships
+- Internal notes and activity history
+- Customer communication workflows
+- CRM-related reporting
+- AI-assisted customer interaction analysis
+
+### 3. Omnichannel Customer Support
+
+The Customer Support domain brings communication, customer service, agent assistance, and operational management into a unified workspace.
+
+**Supported Integration Architecture**
+
+- WhatsApp Business Platform
+- Facebook Messenger
+- Instagram messaging
+- Gmail and email workflows
+- Website chat and customer portals
+- External messaging and communication providers
+
+**Support Operations**
+
+- Unified customer conversation inbox
+- Ticket and case management
+- Conversation assignment and routing
+- Agent and supervisor workspaces
+- Priority queues
+- Customer context and interaction history
+- Service-level management
+- Human agent handover
+- Internal notes and collaboration
+- Escalation workflows
+- Support activity timelines
+- Agent performance and service analytics
+- AI-assisted response workflows
+
+The customer support architecture is designed to support both human-operated and AI-assisted service experiences.
+
+### 4. AI Voice Call Center
+
+TechyHR One includes a dedicated voice-services architecture for connecting telephony infrastructure with conversational AI.
+
+**Voice Capabilities**
+
+- SIP-based call signaling
+- RTP-based audio transport
+- Incoming voice session handling
+- Tenant-aware voice sessions
+- Voice call lifecycle management
+- Speech-to-text processing
+- Text-to-speech synthesis
+- AI-generated conversational responses
+- Voice activity detection
+- Conversational turn management
+- Interruption and barge-in handling
+- Call events and session history
+- Agent configuration
+- IVR-oriented call routing
+- Human escalation architecture
+- Voice operations dashboards
+- Call history and analytics interfaces
+
+**AI Voice Pipeline**
+
+```text
+Incoming SIP Call
+       |
+       v
+SIP Signaling Gateway
+       |
+       v
+RTP Audio Stream
+       |
+       v
+Voice Activity Detection
+       |
+       v
+Speech-to-Text
+(Faster-Whisper)
+       |
+       v
+Conversation Context
+       |
+       v
+AI Agent Orchestration
+(LangGraph / LLM)
+       |
+       v
+Response Generation
+       |
+       v
+Text-to-Speech
+(Piper)
+       |
+       v
+RTP Audio Response
+       |
+       v
+Caller
+```
+
+The voice infrastructure separates telephony transport, speech processing, conversational intelligence, and business workflow execution.
+
+**Production telephony note:** Connecting the software gateway to public telephone numbers requires suitable SIP/PBX provider configuration, network routing, authentication, and production validation.
+
+### 5. AI Agents & Intelligent Automation
+
+TechyHR One incorporates an agent-oriented AI architecture for supporting HR, customer support, voice conversations, knowledge retrieval, and automated business workflows.
+
+**AI Architecture Components**
+
+- LangGraph workflow orchestration
+- LangChain integration components
+- Large Language Model integration
+- Groq-backed inference configuration
+- Tool-enabled AI execution
+- Context-aware response generation
+- Multi-step reasoning workflows
+- Agent specialization and task routing
+- Conversation state management
+- Knowledge-assisted responses
+- Human approval and escalation
+- Background AI processing
+- Operational logging and observability
+
+**Agent Workflow Concept**
+
+```text
+User / Customer / Employee
+             |
+             v
+       Request Intake
+             |
+             v
+      Intent & Context
+             |
+             v
+       Task Evaluation
+             |
+       +-----+------+
+       |            |
+       v            v
+  Direct Action   Specialized
+                  AI Workflow
+       |            |
+       +-----+------+
+             |
+             v
+       Policy / Safety
+          Validation
+             |
+       +-----+------+
+       |            |
+       v            v
+  Automated      Human Review
+   Response       / Handover
+       |            |
+       +-----+------+
+             |
+             v
+       Final Outcome
+             |
+             v
+         Audit Trail
+```
+
+The orchestration model favors efficient execution and can route more complex work through specialized agents when required.
+
+### 6. Company Policy & Knowledge Hub
+
+A centralized policy and knowledge architecture supports organization-specific guidance and AI-assisted retrieval.
+
+**Functional Areas**
+
+- Company policy organization
+- Internal knowledge management
+- Tenant-specific knowledge boundaries
+- HR and support knowledge workflows
+- Knowledge retrieval integration
+- AI-assisted policy questions
+- Permission-aware information access
+- Internal guidance for AI responses
+- Document and knowledge source management
+
+The knowledge layer is designed to support retrieval-augmented generation (RAG) and contextual AI assistance.
+
+### 7. Business Workflow Automation
+
+The automation domain provides a foundation for event-driven and AI-assisted operational workflows.
+
+**Automation Capabilities**
+
+- Trigger-based workflow execution
+- Event-driven business processes
+- AI-assisted task handling
+- Background worker execution
+- Multi-step workflow orchestration
+- Conditional routing
+- Human approval workflows
+- Customer support escalations
+- Notification and communication actions
+- Integration-driven actions
+- Workflow event logging
+- Retry and failure handling patterns
+
+**Example Workflow**
+
+```text
+Customer Sends Message
+          |
+          v
+   Message Received
+          |
+          v
+   Tenant Validation
+          |
+          v
+   Identify Customer
+          |
+          v
+   AI Intent Analysis
+          |
+    +-----+------+
+    |            |
+    v            v
+Simple FAQ    Complex Issue
+    |            |
+    v            v
+AI Response   Create Ticket
+    |            |
+    |            v
+    |        Assign Agent
+    |            |
+    +-----+------+
+          |
+          v
+   Store Conversation
+          |
+          v
+   Update Analytics
+```
+
+### 8. Commerce & Delivery Integrations
+
+The integration architecture provides extension points for connecting customer support operations with commerce and logistics services.
+
+**Commerce Integrations**
+
+- Shopify
+- WooCommerce
+- Customer order context
+- Product and order lookup workflows
+- Commerce-related support operations
+
+**Delivery Integrations**
+
+- Pathao
+- Steadfast
+- Shipment and delivery status workflows
+- Courier-related customer support context
+
+Integration availability depends on the relevant provider configuration, API credentials, access permissions, and deployment environment.
+
+### 9. Real-Time Communication
+
+The real-time services layer supports interactive communication experiences and operational updates.
+
+**Architecture Areas**
+
+- Live conversation updates
+- Real-time service events
+- Agent availability and activity
+- Operational status updates
+- Voice session events
+- Support workspace synchronization
+- Event-based communication between services
+
+### 10. Enterprise Administration & Analytics
+
+A unified administrative interface provides access to platform services and operational information.
+
+**Administrative Areas**
+
+- Main administrative dashboard
+- HRMS navigation and administration
+- Customer Support workspace
+- AI Voice Call Center management
+- Agent management
+- Call history
+- IVR management
+- Handover management
+- Operational analytics
+- Integration configuration
+- Organization and tenant context
+- Access control and administrative workflows
 
 ---
 
-## 1. Vision and product scope
+## Architecture
 
-**TechyHR One** is a unified, enterprise-oriented software-as-a-service platform combining:
+TechyHR One follows a modular service-oriented architecture with shared SaaS foundations and isolation between organizational tenants.
 
-- **Human Capital Management (HCM / HRMS):** the full worker lifecycle, organizational administration, time and absence, compensation and payroll integration, recruiting, onboarding, performance, learning, benefits, employee relations and workforce analytics.
-- **Customer Experience (CX):** external customer service, customer records, omnichannel support, chat, cases/tickets, SLA management, live calling, phone helplines, IVR, knowledge management, quality assurance and service analytics.
-- **Agentic AI:** HR assistants, customer support chat and voice agents, task routing, retrieval-augmented generation, governed tool execution, human escalation and evaluation.
-- **Enterprise Foundation:** secure identity, data isolation, workflow automation, event delivery, audit, observability, integrations, regional deployment and subscription administration.
+### High-Level System Architecture
 
-**The product is not just an HR chatbot or an internal HR helpdesk.** A subscribing enterprise can operate a full HR system **and** provide customer support to its own **external customers**. An employee HR helpdesk is also supported as a separately scoped service capability.
+```mermaid
+flowchart TB
+    U["Employees, Administrators & Customers"]
 
-### Product goals
+    subgraph Frontend["Application Layer"]
+        WEB["Main Admin Web"]
+        MOBILE["Mobile Application"]
+        PORTAL["Customer Portal"]
+    end
 
-1. Provide a coherent enterprise workspace instead of disconnected HR and CX applications.
-2. Use one governed employee identity and authorization foundation without merging confidential HR and customer datasets.
-3. Make AI useful for real, authorized tasks—not only question answering.
-4. Support shared SaaS and dedicated enterprise environments from one versioned product.
-5. Preserve deterministic, auditable handling for payroll, approvals, identity and financial operations.
-6. Build country-specific compliance through validated localization packages, not generic legal assumptions.
+    subgraph Access["Identity & API Layer"]
+        AUTH["Keycloak Identity"]
+        API["FastAPI Backend"]
+    end
 
-### Target customers
+    subgraph Business["Business Domains"]
+        HR["HRMS"]
+        CRM["CRM"]
+        SUPPORT["Customer Support"]
+        POLICY["Policy & Knowledge"]
+        AUTOMATION["Automation"]
+    end
 
-- Large companies and multinational organizations.
-- Companies with internal HR, payroll, workforce planning and recruitment operations.
-- Enterprises operating customer support teams, service desks and contact centers.
-- Organizations needing SSO, audit trails, segregation of duties, configurable workflows or data isolation.
+    subgraph Intelligence["AI & Communication"]
+        AGENTS["LangGraph AI Agents"]
+        VOICE["SIP / RTP Voice Service"]
+        REALTIME["Real-Time Service"]
+        WORKERS["Background Workers"]
+    end
 
-The architecture may be designed for high employee counts, but actual scale, service-level guarantees and security assurance must be proven through testing and independent review.
+    subgraph Storage["Data Layer"]
+        PG[("PostgreSQL")]
+        REDIS[("Redis")]
+    end
 
----
+    subgraph External["External Integrations"]
+        META["WhatsApp / Meta"]
+        EMAIL["Email"]
+        COMMERCE["Commerce Providers"]
+        COURIER["Courier Providers"]
+        SIP["SIP / PBX Provider"]
+        LLM["Groq / LLM Provider"]
+    end
 
-## 2. Product pillars and editions
+    U --> Frontend
+    Frontend --> AUTH
+    Frontend --> API
+    AUTH --> API
 
-| Pillar | Product area | Primary responsibility |
-| --- | --- | --- |
-| People | TechyHR One HCM | Workforce records, HR operations and talent |
-| Service | TechyHR One CX | External customers, cases and service operations |
-| Voice | TechyHR One Voice | WebRTC calls, SIP/PSTN integration, IVR and contact center |
-| Agents | TechyHR One Agents | Multi-agent orchestration, tools, RAG and governance |
-| Flow | TechyHR One Flow | Business processes, approvals and integrations |
-| Insights | TechyHR One Insights | Workforce and service reporting |
+    API --> Business
+    API --> Intelligence
 
-These names describe **planned capabilities or licensing entitlements**, not separately released products.
+    Business --> PG
+    Intelligence --> PG
+    WORKERS --> REDIS
 
-### Commercial deployment profiles
+    SUPPORT --> META
+    SUPPORT --> EMAIL
+    SUPPORT --> COMMERCE
+    SUPPORT --> COURIER
 
-- **Shared SaaS:** multiple enterprise tenants in isolated logical environments with pooled compute.
-- **Dedicated Enterprise:** separate application, database, storage and worker infrastructure for an enterprise.
-- **Potential later option — Dedicated Data:** shared application services with separate tenant data resources.
+    VOICE --> SIP
+    AGENTS --> LLM
+    VOICE --> AGENTS
+    SUPPORT --> AGENTS
+    POLICY --> AGENTS
+```
 
-One product codebase and set of tested release artifacts should support the different infrastructure profiles.
+### Architectural Principles
 
----
-
-## 3. User experiences and personas
-
-### Application surfaces
-
-| Experience | Users | Responsibilities |
-| --- | --- | --- |
-| SaaS Control Plane | Platform operators | Tenant registry, subscriptions, entitlements, provisioning and deployment health |
-| Enterprise Administration | Tenant administrators | Legal entities, configuration, roles, SSO, policies and integrations |
-| HCM Workspace | HR, payroll, managers and executives | Employee lifecycle and workforce operations |
-| CX Workspace | Support agents, team leads and supervisors | Customer conversations, tickets, calling and queue operations |
-| Employee Self-Service | Employees | Profile, attendance, shifts, leave, payslips, requests, AI assistant |
-| Customer Help Center | External customers | Help articles, chat, case creation, status and calling where enabled |
-| Careers Portal | Applicants and recruiters | Vacancies, applications, interviews and hiring workflows |
-
-### Representative roles
-
-**Platform:** platform operator, platform security administrator, support engineer, SaaS billing administrator, deployment operator, auditor.
-
-**HCM:** enterprise owner, organization administrator, HR administrator, recruiter, HR business partner, employee, line manager, payroll officer, compensation specialist, benefits manager, executive, compliance officer.
-
-**CX:** customer, support representative, support supervisor, contact center manager, quality analyst, knowledge manager, routing administrator, customer support administrator.
-
-**AI:** agent service identity, AI operations administrator, model/policy reviewer, human approver.
-
-Role labels do not grant unrestricted access by themselves. Authorization is evaluated against tenant, legal entity, reporting scope, case sensitivity, operation and other attributes.
-
----
-
-## 4. Enterprise HCM functional requirements
-
-| Domain | Proposed capabilities | Example AI assistance |
-| --- | --- | --- |
-| Organization | Tenant, legal entity, business unit, cost center, department, location, position, job | Organization analytics |
-| Core HR | Person and worker records, employment, contracts, lifecycle events | Guided worker transactions |
-| Recruitment | Requisitions, candidate portal, ATS stages, interviews, offers | Job description drafts and recruiter-reviewed summaries |
-| Onboarding | Document collection, checklists, training and provisioning | Onboarding coordinator |
-| Time & Attendance | Time capture, timesheets, exceptions, overtime, devices | Attendance anomaly triage |
-| Workforce Scheduling | Shift templates, rosters, coverage, approved availability | Staffing recommendations |
-| Leave & Absence | Leave eligibility, accrual, calendars, approval and balances | Policy-aware leave requests |
-| Compensation | Salary plans, grades, revisions, effective dates | Proposed compensation analysis |
-| Payroll | Country-adapted calculation or provider integration, reconciliation, payslips | Exception explanation and draft reports |
-| Benefits | Eligibility, enrollment, policy lifecycle | Benefits Q&A |
-| Performance | Goals, feedback, reviews, calibrations | Review preparation |
-| Learning | Skills, courses, compliance training | Training recommendations |
-| Employee Relations | Confidential cases and grievances | Controlled case intake |
-| Analytics | Headcount, staffing, turnover, workforce costs | Explainable authorized reports |
-
-### HCM modeling rules
-
-- Separate **Person**, **User**, **Worker**, **Employment**, **Job Profile** and **Position**.
-- Support multiple legal entities, assignments and reporting relationships.
-- Maintain effective-dated history for salary, manager, role, job and organizational changes.
-- Record policy version and authorization outcome with critical transactions.
-- Keep payroll calculation deterministic; AI may explain, investigate or draft, but not invent pay results.
-- Final hiring, firing, disciplinary and compensation decisions belong to accountable people.
-
-### Payroll scope
-
-Plan a **country-adapter architecture**. Initially integrate an established payroll processor where statutory rules are not yet implemented. Introduce native payroll only for a jurisdiction after domain review, reference-calculation comparison, statutory validation, reconciliation and controlled pilot approval.
+| Principle | Description |
+|---|---|
+| Multi-Tenancy | Tenant-aware application and data access |
+| Modular Design | Domain-oriented business services |
+| AI-Native Workflows | AI integrated into operational processes |
+| Human Oversight | Approval, escalation, and handover support |
+| Service Separation | Independent API, AI, voice, and worker layers |
+| Provider Neutrality | External integrations behind service boundaries |
+| Security | Authentication, authorization, and database-level isolation |
+| Extensibility | Shared contracts, modular services, and integration interfaces |
+| Observability | Service events, logging, and operational monitoring |
 
 ---
 
-## 5. Customer support, CRM and contact center requirements
+## Technology Stack
 
-This domain serves **external customers of each subscribing enterprise**. It is not restricted to employee HR support.
+### Frontend
 
-| Module | Proposed functionality |
-| --- | --- |
-| Customer CRM | Customer accounts, contacts, support history and consent preferences |
-| Omnichannel Inbox | Unified conversations across enabled chat, email and messaging channels |
-| Live Chat | Website widget, Flutter integration, messages, attachments and handoff |
-| Cases / Tickets | Issue lifecycle, assignment, categories, priority, related interactions |
-| SLA Management | Business hours, response/resolution deadlines, escalations and breaches |
-| Knowledge Base | Versioned articles, visibility, approvals and customer self-service |
-| Voice Contact Center | Agent softphone, inbound/outbound calls, hold, transfer and voicemail |
-| IVR & Queues | Language, skills, business hours, priority and overflow routing |
-| AI Customer Agent | Answers, authorized lookups, troubleshooting, case creation |
-| AI Voice Agent | Streaming conversation, interruptions and escalation |
-| Support Staffing | Agent eligibility, presence, queue allocation, staffing requirements |
-| Quality & Feedback | Customer satisfaction, sampled reviews, coaching and issue patterns |
-| Analytics | Queue volume, response times, abandonment, resolution and AI handoff |
-| Administration | Channels, phone-number assignments, recording and retention policies |
+| Technology | Purpose |
+|---|---|
+| React | Administrative web interface |
+| TypeScript | Type-safe frontend development |
+| Vite | Frontend build tooling |
+| Next.js | Customer Support-related frontend architecture |
+| Modern CSS/UI Components | Responsive administrative interfaces |
 
-### Canonical support concepts
+### Backend
 
-- **Customer:** an external organization or individual receiving service.
-- **Contact:** a communication identity associated with a customer.
-- **Conversation:** one chat, call, email or messaging interaction.
-- **Case / Ticket:** a durable record of an issue spanning multiple conversations.
-- **Support Agent:** a tenant-authorized worker allowed to handle assigned cases.
-- **Queue:** a routing destination with membership, skills, policies and capacity.
-- **Call Session:** media, participants, state and permitted recording metadata.
-- **SLA Policy:** deadlines, calendars and escalation logic.
+| Technology | Purpose |
+|---|---|
+| Python | Backend and AI development |
+| FastAPI | HTTP APIs and business services |
+| Pydantic | Data validation and API schemas |
+| SQLAlchemy | Database access |
+| Alembic | Database migrations |
+| PostgreSQL | Relational data storage |
+| Redis | Supporting cache and worker infrastructure |
+| Keycloak | Identity and access management |
 
-A case can have multiple conversations. Agents can transfer interactions while retaining approved case context.
+### Artificial Intelligence
 
-### Two distinct support operations
+| Technology | Purpose |
+|---|---|
+| LangGraph | Agent and workflow orchestration |
+| LangChain | LLM tools and integration components |
+| Groq | Hosted LLM inference |
+| Faster-Whisper | Speech recognition |
+| Piper | Speech synthesis |
+| Python AI Services | AI execution and integration |
 
-1. **SaaS platform support:** Techy Fellow Limited's own helpdesk for product customers, implementations, subscriptions and integration incidents.
-2. **Tenant CX support:** Each enterprise's customer service center for **its own external customers**.
+### Communication
 
-A separate optional internal employee HR service desk can reuse the case and communication technology under stronger HR-specific access rules. These operations must not share unrestricted conversation data.
+| Technology | Purpose |
+|---|---|
+| SIP | Voice call signaling |
+| RTP | Voice audio transport |
+| WhatsApp Cloud API | WhatsApp integration |
+| Meta Platform APIs | Messaging channel integration |
+| Email APIs | Email-related communication workflows |
+| Real-Time Services | Live operational events |
 
----
+### Infrastructure & Development
 
-## 6. Shared AI agent platform — Adaptive Multi-Agent Orchestration (AMAO)
-
-**Current decision:** The system supports **up to three reusable agents**, activated according to task complexity, sensitivity, uncertainty and cost. All HRMS and external customer support AI tasks begin with **Agent 1 (Master Controller)**. Agent 1 may complete straightforward tasks alone; it invokes Agent 2 and/or Agent 3 only when justified by a validated routing policy.
-
-| Mode | Active agents | Use case |
-| --- | --- | --- |
-| M1 — Simple | Agent 1: Master Controller | Approved FAQ, policy lookup, own leave balance |
-| M2 — Moderate | Agent 1 + Agent 2: Execution Specialist | Leave submission, ticket creation, multistep authorized workflow |
-| M3 — Complex | Agent 1 + Agent 2 + Agent 3: Verification Specialist | Complex payroll discrepancy analysis, evidence-heavy HR/CX requests |
-| HUMAN — Critical | Direct human route, with no additional model calls | Explicit human request, sensitive grievance, safety or security incident |
-
-**Agent roles are functional, not departmental.** Agent 2 is not permanently an HR agent, and Agent 3 is not permanently a CX agent; both are reusable across HCM and customer service by using permitted tools and domain-specific knowledge.
-
-### Adaptive execution lifecycle
-
-1. Authenticate requester and resolve trusted enterprise tenant and permissions.
-2. Master classifies intent, complexity, criticality, applicable rules and model budget.
-3. Mandatory policy decides minimum allowed route and any human approval requirement; the Master cannot downgrade it.
-4. M1: Master handles directly with approved retrieval and business rules; M2: Master delegates to Executor; M3: Executor works and Verifier independently checks evidence.
-5. All tools pass independent backend authorization, schema validation and business-rule checks.
-6. Master confirms actual success using trusted receipts, requests a bounded repair or escalates to a human.
-7. Log actual actions, cost, latency, denial outcomes and verified completion.
-
-### Enterprise cost strategy
-
-- Avoid needless model calls: simple tasks default to one economical model or deterministic response, and explicit human routing can use no model.
-- Verify routine actions through API receipts and deterministic checks, not a second LLM.
-- Use concise structured task context, permission-safe FAQ caching and small ACL-filtered RAG excerpts.
-- Define per-task, per-tenant and per-channel token/model-call budgets, bounded retries, and approved model-routing rules.
-- Measure **cost per successfully verified task**, not just cost per token; evaluate routing quality regularly.
-- Never lower security, financial controls or mandatory human review merely to reduce inference costs.
-
-### Human handover and AI governance
-
-A customer or employee can request a human at any time. Critical safety, payroll approval, confidential HR complaints, account compromise and uncertain high-impact situations route through secure human escalation. Preserve a case reference, masked factual summary and accurate state (queued versus accepted). Human handover must still work when AI inference is unavailable.
-
-**Non-negotiable:** the Master controls orchestration, not authorization. AI agents have no blanket production database access, cannot elevate their own privileges, and cannot independently make final hiring, firing, disciplinary, salary or financial-release decisions.
-
-### AI infrastructure and data handling
-
-LangGraph orchestrates adaptive roles, the model gateway enforces approved providers and cost budgets, FastAPI exposes authorized HR/CX tools, Temporal manages durable approvals, and tenant-scoped RAG supplies approved knowledge. Conversations, retrieval, logs and tool credentials remain tenant-isolated. Documents, CVs, transcripts and customer messages are untrusted content.
-
-**Detailed design:** [Adaptive AI Agent Architecture](docs/architecture/03-ai-agent-architecture.md).
+| Technology | Purpose |
+|---|---|
+| Docker | Container packaging |
+| Docker Compose | Local service orchestration |
+| Git | Version control |
+| GitHub | Source repository and collaboration |
+| Pytest | Python testing |
+| Frontend Test Tooling | UI and application testing |
+| Kubernetes | Infrastructure extension point |
+| Terraform | Infrastructure provisioning extension point |
 
 ---
 
-## 7. End-to-end enterprise workflows
+## Repository Structure
 
-### A. Recruit and onboard a customer support representative
+The repository is organized as a monorepo containing application frontends, backend services, AI systems, infrastructure, and shared development resources.
 
-Recruiter opens requisition → approvals → candidate review and human hiring decision → offer → onboarding → employee and user identity provisioning → support-agent role and skill assignment → shift eligibility → controlled queue activation.
+```text
+TechyHR-One/
+|
+|-- apps/
+|   |-- web/
+|   |-- mobile/
+|   `-- customer-portal/
+|
+|-- services/
+|   |-- api/
+|   |-- ai/
+|   |-- voice/
+|   |   |-- voice_service/
+|   |   |   `-- gateway/
+|   |   `-- tests/
+|   |
+|   |-- customer-support-backend/
+|   |-- realtime/
+|   |-- workers/
+|   `-- keycloak/
+|
+|-- packages/
+|   |-- contracts/
+|   `-- design-system/
+|
+|-- database/
+|   |-- migrations/
+|   `-- seeds/
+|
+|-- infrastructure/
+|   |-- docker/
+|   |-- kubernetes/
+|   `-- terraform/
+|
+|-- scripts/
+|-- tests/
+|-- docs/
+|
+|-- .gitignore
+`-- README.md
+```
 
-### B. External customer case
-
-Customer contacts through chat/phone → identification and routing → AI/human handling → permitted customer context retrieval → case creation or case linkage → SLA evaluation → resolution/escalation → feedback and audit.
-
-### C. Leave affects contact-center staffing
-
-Employee submits leave → HR validates policy → manager approves → absence event published → support workforce schedule recalculated → impacted queue coverage reevaluated → supervisor notified of staffing gaps.
-
-**Privacy boundary:** CX receives only required scheduling/availability attributes, not full leave reasons, medical information or unrestricted HR records.
-
-### D. Payroll discrepancy
-
-Employee requests help → identity verified → authorized payroll record retrieved → agent explains known components or prepares a restricted case → payroll officer investigates → approved correction process → audit and employee update.
-
-### E. AI voice escalation
-
-Customer calls enterprise phone number → SIP ingress/IVR → language and identity checks → AI voice agent handles routine inquiry → low confidence, sensitive action or customer request triggers human transfer → agent receives scoped summary → case retains contact history.
-
-### F. SaaS production incident
-
-Tenant administrator reports failure → platform support case → incident severity classification → approved diagnostic access → incident response / status updates → fix and post-incident review. Platform support never has implicit access to customer HR or CX data.
-
----
-
-## 8. High-level system architecture
-
-### Logical stack
-
-| Layer | Components |
-| --- | --- |
-| Experience | React enterprise web, Flutter employee mobile, customer web widget/help portal |
-| Edge | DNS, TLS, WAF, API gateway, throttling, regional request routing |
-| Identity | SSO/OIDC/SAML, MFA, SCIM, tenant membership, user sessions |
-| Authorization | RBAC + ABAC, field/case/legal-entity scopes, policy evaluation |
-| HCM | Organization, people, recruiting, time, leave, compensation, payroll, talent |
-| CX | Customer records, chat, cases, routing, voice, knowledge, service analytics |
-| AI | Supervisor, specialized agents, RAG, model gateway, evaluations, tool policy |
-| Processes | Workflow definitions, approvals, timers, notifications, durable workers |
-| Integration | Versioned APIs, webhooks, event bus, mapping and enterprise connectors |
-| Data | Transactional PostgreSQL, object store, cache, vector indexes, reporting |
-| Operations | Audit, telemetry, secrets, backup, recovery, deployment automation |
-
-### Architectural responsibilities
-
-- Domain APIs own business validation and updates.
-- AI invokes APIs; it does not become the system of record.
-- Long-running business procedures use durable workflow orchestration.
-- Domain events share minimal approved facts across HR and CX.
-- Chat, media and AI workers scale independently from payroll and core HR APIs.
-- Analytics uses read models or warehouse projections to avoid burdening live payroll.
-- Platform control plane is separated from tenant data planes.
+**Note:** The tree illustrates the intended modular organization. Some modules or deployment resources may be located in different directories depending on the checked-out version.
 
 ---
 
-## 9. Data architecture and boundaries
+## Multi-Tenant Architecture
 
-### Core business entities
+TechyHR One is designed to support multiple organizations within a shared application infrastructure.
 
-**Platform:** Tenant, Subscription, DeploymentCell, Environment, LegalEntity, Membership, Role, Permission, Policy, AuditEvent, IntegrationCredentialReference.
+Each organizational tenant is associated with its own business context, identities, data boundaries, and operational resources.
 
-**HCM:** Person, User, Worker, Employment, Contract, JobProfile, Position, Assignment, OrganizationUnit, CostCenter, TimeEntry, Shift, LeaveRequest, CompensationPlan, PayPeriod, PayrollRun, Candidate, Requisition, Review.
+### Tenant-Aware Components
 
-**CX:** Customer, CustomerContact, SupportAgent, Queue, Skill, Conversation, Message, CallSession, Case, SLA, KnowledgeArticle, Feedback, RoutingRule.
+- Organization and tenant identifiers
+- Tenant-scoped API operations
+- Tenant-aware business data models
+- Role and permission enforcement
+- Tenant-aware voice sessions
+- Tenant-scoped support conversations
+- Organization-specific configuration
+- Database Row-Level Security (RLS)
+- Audit and operational event records
 
-**Shared technical:** WorkflowInstance, ApprovalRequest, EventEnvelope, DocumentReference, Notification, AgentRun, ToolInvocation, SecurityDecision.
+### Deployment Models
 
-### Data boundaries
+**Shared SaaS**
 
-- Separate domain ownership for HCM and CX, with explicit service contracts.
-- Tenant context is mandatory on business resources and authorization paths.
-- Customer accounts are not implicitly employee records.
-- Worker-to-support-agent references expose only permitted operational attributes.
-- Protect sensitive information using restricted fields, classification and encryption.
-- Use effective dating for HR history and finalized immutable calculation snapshots for payroll.
-- Use an outbox or equivalent reliable event-publication strategy and idempotent consumers.
-- Restrict private document access; scan uploaded files and apply lifecycle rules.
-- Use tenant-safe cache keys, queue metadata, vector retrieval filters and backups.
+Multiple organizational tenants operate through a shared deployment with tenant-aware authorization and data isolation.
 
-### Persistence approach
+**Dedicated Enterprise**
 
-**PostgreSQL** is the canonical transactional store, with **Redis** for ephemeral cache/presence, **S3-compatible object storage** for documents and recordings, **pgvector** for initial retrieval, and separated analytics read models. Expand to a dedicated analytics warehouse when justified.
-
----
-
-## 10. Reference technology stack
-
-These are architecture **selections to validate by proof of concept**, not evidence that libraries or infrastructure have been installed.
-
-| Area | Preferred technology |
-| --- | --- |
-| Enterprise web | React + TypeScript + Tailwind CSS |
-| Mobile | Flutter |
-| HCM/CX business backend | Python FastAPI |
-| Database | PostgreSQL |
-| Cache / presence | Redis |
-| Messaging and asynchronous event backbone | NATS JetStream |
-| Durable workflow orchestration | Temporal |
-| AI orchestration | LangGraph |
-| LLM routing | Provider-agnostic model gateway |
-| RAG | PostgreSQL + pgvector |
-| Real-time chat | WebSocket-based messaging gateway |
-| Web/app voice | WebRTC via LiveKit |
-| PSTN telephony | SIP carrier adapter / regional telecom provider |
-| Document and recording storage | Encrypted S3-compatible object storage |
-| Enterprise authentication | OIDC/SAML-capable identity provider + MFA |
-| Provisioning | SCIM |
-| Infrastructure | AWS reference environment; portable containerized services |
-| Containers / orchestration | Docker; Kubernetes for production cells |
-| Infrastructure as code | Terraform |
-| CI/CD | GitHub Actions plus controlled GitOps delivery |
-| Telemetry | OpenTelemetry, centralized logs, metrics and traces |
-
-**Implementation approach:** begin with a strongly modular backend for transactional HR/CX services and deploy independently scalable real-time messaging, media, AI and background worker components. Avoid premature decomposition into dozens of microservices.
+An enterprise may be deployed into dedicated infrastructure where required by operational, compliance, or infrastructure needs.
 
 ---
 
-## 11. Hybrid SaaS and dedicated deployment
+## Security & Tenant Isolation
 
-### Shared SaaS profile
+Security is a core architectural consideration across the identity, application, database, and integration layers.
 
-Multiple customer tenants share an application cell but have strict isolation for:
+### Security Architecture
 
-- API requests and service execution context;
-- PostgreSQL rows/schemas and connection roles;
-- object storage and backups;
-- caches and queue/event messages;
-- conversation history, AI retrieval, embeddings and checkpoints;
-- call rooms, media credentials, recordings and transcripts;
-- monitoring, data exports and support access.
+- Centralized identity management with Keycloak
+- Authentication and authorization boundaries
+- Role-based access control
+- Tenant-aware API access
+- PostgreSQL Row-Level Security policies
+- Protected service configuration
+- Secret injection through environment configuration
+- Controlled integration credentials
+- Service-level validation
+- Audit events and operational history
+- Human approval for sensitive workflows
+- Separation of development and production configuration
 
-Database row-level security may provide defense in depth alongside mandatory application-level authorization. Database owner, bypass-role and privileged access exceptions must be tested.
+### Credential Management
 
-### Dedicated enterprise profile
+Never commit real credentials or sensitive runtime data to Git.
 
-A dedicated cell may provide its own application workloads, PostgreSQL instance or cluster, object storage, AI/media worker pools, secrets, networking, observability boundaries and controlled release windows. The underlying cloud account and model-inference boundary should be specified contractually.
+Examples of values that must remain outside the repository:
 
-### Control plane versus data plane
+- Groq API keys
+- WhatsApp access tokens
+- SIP account credentials
+- Database passwords
+- Keycloak administrative credentials
+- Private keys and certificates
+- Customer data and production database dumps
 
-**Control plane:** tenant registry, subscriptions, provisioning, deployment mapping, licensing and fleet health. Store only minimum metadata.
-
-**Data plane:** real employee, payroll, customer, case, conversation, voice and AI processing data in the assigned tenant environment.
-
-Dedicated tenant business operations should not require the commercial control plane to be continuously online.
-
-### Deployment principles
-
-- Same versioned software artifacts across shared and dedicated profiles.
-- Region/cell placement based on contractual requirements.
-- Reproducible infrastructure and migrations.
-- Tenant-aware resource quotas and no-neighbor-impact controls.
-- Tested shared-to-dedicated migration with reconciliation, cutover and rollback.
-- Country/region data residency must be explicitly validated, not assumed.
+Environment variable references should be used instead of hardcoded secrets.
 
 ---
 
-## 12. Security, privacy and AI governance
+## AI Voice Call Center Architecture
 
-Security is a foundational product requirement.
+The voice service is structured around several independent responsibilities.
 
-### Identity and authorization
+### Voice Gateway
 
-- Enterprise SSO using OIDC/SAML, strong MFA and configurable session policies.
-- SCIM-based user provisioning and deprovisioning.
-- Least privilege, just-in-time privileged access, delegated authority and separation of duties.
-- RBAC plus ABAC using tenant, legal entity, department, manager scope, record sensitivity and operation.
-- Object-level and field-level authorization at APIs and business services.
-- Independent policy authorization for every AI tool call.
-- Break-glass procedures with approval, expiry and audit.
+Handles SIP signaling, RTP transport, call sessions, and audio streaming.
 
-### Sensitive transactions
+### Speech Recognition
 
-- Payroll preparation, approval and release performed by segregated roles.
-- Step-up authentication and independent verification for bank detail changes.
-- No autonomous termination, hiring, disciplinary or compensation approvals.
-- Immutable finalized payroll outputs and tamper-evident audit events.
-- HR grievances, medical information and protected reports in restricted case spaces.
-- Public or customer-facing AI cannot read HR records without independently validated access.
+Uses Faster-Whisper for speech-to-text processing, with English and Bengali workflows.
 
-### Application and infrastructure
+### AI Conversation Engine
 
-- TLS in transit, managed encryption at rest and customer-specific keys where contracted.
-- WAF, API rate limiting, request validation and abuse detection.
-- Secrets manager, secret rotation, workload identities and hardened containers.
-- Network segregation, supply-chain controls and signed release artifacts.
-- Vulnerability management, code review, dependency scanning and penetration testing.
-- Malware scanning of uploads and careful handling of external links.
-- Tenant-isolation testing across REST, WebSocket, queue, cache, storage and vector search.
+Processes recognized speech through conversational context and AI agent orchestration.
 
-### Voice and customer privacy
+### Speech Synthesis
 
-- Caller ID or voice similarity alone is never sufficient authentication.
-- Call recording and transcription governed by applicable notice/consent rules.
-- Strict recording access, retention, deletion and transcript redaction.
-- Restrict support agents' access by case, purpose, assignment and customer scope.
-- Preserve alternate human support channels if AI fails or the user requests them.
+Uses Piper-based text-to-speech components for audio response generation.
 
-### Standards and assurance targets
+### Voice Operations
 
-Design with reference to NIST Zero Trust, OWASP ASVS, OWASP API Security, OWASP GenAI/LLM guidance and applicable privacy rules. Pursue formal ISO 27001 / SOC 2 assurance only after controls exist and are independently evaluated. Do **not** claim certification or universal legal compliance without evidence.
+Provides service interfaces and data structures for:
+
+- Voice session lifecycle
+- Call events
+- AI agent routing
+- Call management
+- Conversation history
+- IVR configuration
+- Agent handover
+- Analytics
+
+### Local Models
+
+Downloaded speech model weights are typically excluded from Git because they can be large and may have separate distribution requirements.
+
+Model installation, download, and runtime configuration should be handled separately from source code publication.
 
 ---
 
-## 13. Communications and contact center design
+## Customer Support Architecture
 
-### Channels
+The Customer Support domain combines a backend service, an administrative workspace, and channel integration components.
 
-- Website-embedded live chat.
-- Flutter in-app messaging.
-- Email-to-case connector.
-- Approved messaging provider adapters.
-- WebRTC browser/app calls.
-- PSTN/SIP inbound and outbound calls.
-- IVR, queues, transfer, hold, voicemail and optional recording.
-- Configurable AI-first, human-first or direct-to-specialist routing.
+### Functional Domains
 
-### Reference call path
+| Domain | Responsibilities |
+|---|---|
+| Inbox | Unified customer conversations |
+| Tickets | Case tracking and lifecycle |
+| Channels | External communication integrations |
+| Agents | AI and human agent operations |
+| Queues | Workload routing |
+| Handover | Human escalation |
+| Workforce | Agent availability and activity |
+| Knowledge | Response context |
+| Approvals | Controlled operational decisions |
+| Evaluations | Agent quality and workflow evaluation |
+| Analytics | Support performance reporting |
+| Automation | Event-driven support workflows |
 
-External phone caller → carrier/SIP trunk → media/SIP gateway → tenant telephone-number routing → IVR and verification → AI voice or human queue → authorized case context → case resolution, recording/retention controls and analytics.
+### Message Processing Flow
 
-### Operational requirements
-
-- Tenant-specific phone numbers, carrier settings, routing rules and operating calendars.
-- Concurrent-call and agent-capacity limits with admission control.
-- Media observability: packet loss, jitter, setup failures, disconnects and latency.
-- Transfer continuity with scoped conversation summary.
-- Graceful degradation to human handling or alternate channels during AI outages.
-- Local telecom numbering and call-recording rules validated in every launch market.
-
----
-
-## 14. Reliability, performance and observability
-
-**Proposed engineering targets—not validated guarantees:**
-
-| Area | Preliminary objective |
-| --- | --- |
-| Critical service availability | Design toward 99.95% |
-| Recovery point | 15 minutes or better |
-| Recovery time | 4 hours or better |
-| Text chat | Sub-second delivery in defined normal-load scenarios |
-| AI voice responsiveness | Target approximately 1.5 seconds per turn in validated scenarios |
-| Data integrity | No acknowledged message lost in ordinary controlled restart testing |
-| Scaling | Capacity-tested shared cells and dedicated enterprise environments |
-
-Targets require cost analysis, benchmark methodology, load testing, operations review and contractual approval.
-
-### SRE operations
-
-- Metrics, logs and distributed traces with sensitive-data redaction.
-- Per-tenant resource consumption, quotas and cost attribution.
-- Incident severity levels, runbooks, escalation and on-call ownership.
-- Backup verification, disaster recovery exercises and restore evidence.
-- Controlled deployments, feature flags, rollback and schema migration plans.
-- AI evaluation drift tracking, tool-call failure analysis and model-cost alerts.
-- Separate business metrics from sensitive raw conversation/payroll content.
-
----
-
-## 15. Integrations and extensibility
-
-### External systems
-
-- Identity: Microsoft Entra ID, Okta and other compatible SSO/SCIM providers.
-- Finance and ERP: accounting, general ledger and cost center systems.
-- Payroll: country-specific providers, bank/payment file adapters.
-- Attendance: approved clock terminal and biometric vendor integrations.
-- Communications: SIP providers, email, messaging and calendar connectors.
-- Recruitment: job boards, scheduling and assessment providers.
-- Automation: enterprise webhooks, approved third-party apps and API clients.
-
-### Integration principles
-
-Use versioned REST APIs and webhooks; typed contracts; scoped credentials; replay protection; idempotency keys; retries with dead-letter handling; mapping rules; integration logs; and explicit data-sharing permissions. Avoid a general-purpose unrestricted database integration interface.
+```text
+External Message
+       |
+       v
+Channel Adapter
+       |
+       v
+Webhook / API Receiver
+       |
+       v
+Tenant Validation
+       |
+       v
+Conversation Context
+       |
+       v
+Routing & Automation
+       |
+       v
+AI Agent or Human Agent
+       |
+       v
+Response Delivery
+       |
+       v
+Event Persistence
+       |
+       v
+Analytics & Audit
+```
 
 ---
 
-## 16. UX, localization and accessibility
+## Getting Started
 
-**Official UI decision: Modern Enterprise Light UI**. Use white and cool-neutral backgrounds, the Techy Fellow brand cyan **#16C2FF** as a controlled accent, accessible darker action/text colors, a collapsible left navigation, dense enterprise data tables, and a contextual AI assistant. Avoid black-dominant interfaces, excessive glass effects, oversized cards and distracting animations.
+### Prerequisites
 
-- **HRMS:** role-based workforce dashboard, employee directory, recruitment, attendance, leave approvals and restricted payroll workflows.
-- **CX:** efficient three-column agent console with queue, live interaction and verified customer context; integrated chat, tickets and softphone.
-- **AI Control Center:** adaptive M1/M2/M3 routing visibility, cost/tokens, tool permissions, audit outcomes, human handover states and agent evaluations.
-- **Employee mobile:** Flutter native self-service for attendance, leave, shifts, payslips, tasks and AI assistance.
-- **Customer help portal:** tenant-brandable knowledge, case status, verified chat/voice and human escalation.
-- **Enterprise admin/control plane:** separate tenant/company administration and platform operator workspaces with appropriate access boundaries.
-- **Design stack:** React + TypeScript + Tailwind + shadcn/ui/Radix + TanStack Table + React Hook Form/Zod + Lucide; Flutter Material 3 customization for mobile; Figma as the proposed design source of truth.
-- **International UX:** WCAG-oriented accessible components, multilingual typography, keyboard navigation, locale-specific dates/currency/time zones and responsive layouts.
-- **Trust UX:** clearly distinguish AI draft, pending approval, completed action and human queued/accepted; never report unverified execution as success.
+The local development environment generally requires:
 
-- **Company onboarding:** no-code Integration Hub and Policy Hub with clear guided setup, upload/create actions, permission configuration, preview, approval, sync and accessible status indicators.
+- Git
+- Docker
+- Docker Compose
+- Python 3.12 or a compatible project-supported version
+- Node.js 20 or a compatible project-supported version
+- npm or the package manager used by the relevant frontend
+- Required environment configuration
+- Appropriate AI provider credentials for external inference
+- Optional speech models for local AI Voice operation
 
-**Detailed specification:** [Enterprise UI/UX Design System](docs/design/01-enterprise-ui-design-system.md).
+### 1. Clone the Repository
 
----
+```bash
+git clone https://github.com/shakhawwat/TechyHR-One.git
+cd TechyHR-One
+```
 
-## 17. Proposed repository organization
+### 2. Configure Environment Variables
 
-This repository is currently an architectural starting point; the following layout is **proposed**, not yet created.
+Create local environment configuration files from the applicable examples provided by the services.
 
-| Path | Responsibility |
-| --- | --- |
-| apps/web | Enterprise web application, HR and support workspaces |
-| apps/mobile | Flutter employee/mobile application |
-| apps/customer-portal | External customer help center and support portal |
-| services/api | Modular HCM and CX business APIs |
-| services/realtime | Durable messaging and WebSocket gateway |
-| services/voice | SIP/WebRTC signaling and voice orchestration integration |
-| services/ai | Agent orchestration, RAG, tools, model gateway |
-| services/workers | Event consumers and background processing |
-| packages/contracts | Shared API and event schemas |
-| packages/design-system | UI tokens and reusable components |
-| infra | Infrastructure as code, deployment profiles and environment templates |
-| docs/architecture | Architecture diagrams, decision records and threat models |
-| docs/product | Requirements, journeys, user roles, release scope |
-| docs/security | Policies, data classification, verification plans |
-| tests | Integration, contract, end-to-end, isolation and load tests |
+Typical settings include:
 
-Do not include live credentials, production datasets, customer recordings or personal employee records in the repository.
+```dotenv
+# Database
+DATABASE_URL=postgresql+asyncpg://USER:PASSWORD@HOST:5432/DB_NAME
 
----
+# Redis
+REDIS_URL=redis://localhost:6379/0
 
-## 18. Delivery roadmap
+# Identity
+KEYCLOAK_URL=http://localhost:8180
 
-| Release | Scope | Acceptance demonstration |
-| --- | --- | --- |
-| R0 — Architecture | SRS, ADRs, threat models, domain boundaries, UX prototypes | Signed-off technical and product baseline |
-| R1 — Enterprise Foundation | Tenancy, identity, SSO, organization, worker master, audit and deployment profiles | Tested tenant isolation and worker lifecycle |
-| R2 — Core HCM | Time, attendance, scheduling, leave, compensation records, self-service | End-to-end workforce transactions |
-| R3 — CX Core | Customer records, live chat, inbox, cases, SLA, support console and portal | External customer case resolved by human agent |
-| R4 — Agent Platform | HR/CX agents, RAG, scoped tools, workflow actions, evaluation | Safe authorized execution and human escalation |
-| R5 — Voice Center | WebRTC, SIP/PSTN, IVR, queues, transfers and AI voice | Tested call, transfer, identity, failure recovery |
-| R6 — Enterprise Expansion | Payroll localization/integration, recruiting, learning, benefits, advanced analytics | Validated enterprise pilot with reconciled outcomes |
+# AI provider
+GROQ_API_KEY=your_key_here
 
-These are **planned milestones**, not release dates.
+# Voice gateway
+SIP_HOST=127.0.0.1
+SIP_PORT=5062
+```
 
-### Initial vertical slice
+These values illustrate configuration names and formats. Actual variable names, service hosts, and credentials must match the deployment's configuration.
 
-The first implementation should prove: tenant creation → enterprise SSO → legal entity and department setup → worker onboarding → support-agent authorization → customer case intake → permission-checked assignment → auditable end-to-end workflow.
+### 3. Inspect Docker Configuration
 
-This tests the shared platform value before broad feature expansion.
+The development Docker Compose configuration is located under:
 
----
+```text
+infrastructure/docker/compose.dev.yml
+```
 
-## 19. Test and release gates
+Validate the configuration:
 
-### Engineering validation
+```bash
+docker compose \
+  -f infrastructure/docker/compose.dev.yml \
+  config
+```
 
-- Unit and property tests for business and payroll rules.
-- API contract, integration, workflow replay and idempotency tests.
-- End-to-end HR and CX user journeys.
-- Cross-tenant authorization tests for HTTP, WebSocket, queues, storage and RAG.
-- Agent prompt-injection, unsafe tool, impersonation and data leakage evaluations.
-- Chat delivery, call signaling, transfer and media-quality load tests.
-- Restore tests, failover simulations and disaster recovery exercises.
-- Accessibility testing, localization checks and mobile compatibility.
-- Security reviews and independent assessment before real enterprise data onboarding.
+### 4. Start Development Services
 
-### Minimum enterprise go-live gates
+```bash
+docker compose \
+  -f infrastructure/docker/compose.dev.yml \
+  up -d --build
+```
 
-1. Tenant isolation is verified across all required resources.
-2. Sensitive-data access and role permissions match the approved matrix.
-3. AI agents cannot bypass authorization, and high-risk actions require human approval.
-4. Critical business calculations and downstream events reconcile.
-5. Chat and case handoff preserve durable records and correct ownership.
-6. Voice channels meet defined reliability, verification and privacy requirements.
-7. Backup restore, incident response and monitoring are operational.
-8. An enterprise pilot satisfies agreed functional and security acceptance criteria.
+The services started depend on the current Compose configuration and available environment variables.
 
----
+### 5. Check Running Services
 
-## 20. Commercial model and product boundaries
+```bash
+docker compose \
+  -f infrastructure/docker/compose.dev.yml \
+  ps
+```
 
-The planned commercial offering is enterprise subscription licensing with possible entitlements for:
+View service logs:
 
-- HCM Core and talent-related modules;
-- CX support and case management;
-- AI chat automation;
-- Voice/contact center functionality;
-- Advanced analytics and integrations;
-- Dedicated environment, residency and contractual support.
+```bash
+docker compose \
+  -f infrastructure/docker/compose.dev.yml \
+  logs --tail=100
+```
 
-Telephony minutes, phone numbers, transcription, AI inference, dedicated compute and enterprise implementation services have real variable costs and should be priced explicitly.
+### 6. Access Local Applications
 
-**Not in initial scope:** a universal multi-country payroll engine, sales CRM automation, marketing campaigns, a self-built telecommunications carrier, or unreviewed autonomous employment decisions.
+The development setup uses application-specific ports.
+
+Example local service endpoints:
+
+| Service | Example Address |
+|---|---|
+| Main Admin UI | `http://localhost:3000` |
+| Backend API | `http://localhost:8090` |
+| Keycloak | `http://localhost:8180` |
+| SIP Voice Gateway | `127.0.0.1:5062/udp` |
+
+These are development configuration examples. Check Docker Compose for the actual exposed ports and network bindings.
 
 ---
 
-## 21. Engineering principles and contribution guidance
+## Development Workflow
 
-- **Security first:** threat-model features before granting access to personal or financial data.
-- **Domain ownership:** HCM, CX, platform, communications and AI each own their records and APIs.
-- **Deterministic business logic:** payroll and approvals belong to tested services.
-- **AI is governed:** delegated credentials, validated tools, approvals and execution audit.
-- **One source of truth:** no silent duplicate employee or customer master records.
-- **Observable by design:** every critical workflow must be traceable.
-- **Tenant-aware by default:** isolation is an invariant, never a filter added later.
-- **No false maturity claims:** differentiate proposed, experimental, pilot and production capabilities.
-- **Document decisions:** substantial changes require architecture decision records and updated security reviews.
-- **Protect secrets:** never commit credentials, production PII or private customer media.
+### Backend Development
 
-### Suggested contribution process
+Primary backend code is located in:
 
-Before implementing a module, define a functional specification, data ownership, permission matrix, API/event contracts, test plan, threat scenarios and rollout plan. Use reviewed pull requests and maintain release notes.
+```text
+services/api/
+```
 
-No specific open-source license is granted by this README. A separate LICENSE file is required if the project owner chooses to publish one.
+Recommended development practices:
+
+- Keep business modules organized by domain.
+- Validate all API inputs.
+- Enforce tenant boundaries.
+- Maintain database migrations.
+- Avoid hardcoded credentials.
+- Write regression tests for critical workflows.
+- Document new API contracts.
+
+### Frontend Development
+
+The administrative frontend is organized under:
+
+```text
+apps/web/
+```
+
+Recommended practices:
+
+- Reuse shared UI components.
+- Keep navigation and design patterns consistent.
+- Separate API clients from presentation components.
+- Validate loading, empty, and error states.
+- Support responsive layouts.
+- Maintain accessible interfaces.
+
+### AI Development
+
+AI and agent workflows are maintained within the relevant AI services.
+
+Recommended practices:
+
+- Keep provider integration isolated.
+- Make tool permissions explicit.
+- Validate agent-generated actions.
+- Use human approval for sensitive decisions.
+- Monitor inference costs and latency.
+- Preserve execution traces and error logs.
+- Test agent routing and fallback behavior.
+
+### Voice Development
+
+Voice changes should account for:
+
+- SIP state transitions
+- RTP packet handling
+- Audio format compatibility
+- Speech recognition latency
+- Voice synthesis latency
+- Agent turn-taking
+- Barge-in behavior
+- Session cleanup
+- Tenant isolation
 
 ---
 
-## 22. Current status and next steps
+## Testing & Quality Assurance
 
-**As of November 2026:** The name, strategic architecture and proposed technical stack have been defined through product planning. The repository is being initialized with this README. **No functioning HRMS, support system, AI agent or production deployment is implied by this documentation.**
+Testing is organized around the application's separate service and integration boundaries.
 
-Recommended next documentation deliverables:
+### Test Categories
 
-1. Software Requirements Specification (SRS) for HCM, CX and shared platform.
-2. Architecture Decision Records for data, tenancy, AI, telephony and workflow.
-3. Enterprise roles/permission matrix and sensitive-data classification.
-4. Domain model and effective-dated worker/payroll event design.
-5. Threat model and privacy impact analysis.
-6. Release R1 user stories and acceptance tests.
-7. Local development setup and CI/CD baseline once implementation begins.
+- Backend API tests
+- Authentication and authorization tests
+- Tenant isolation tests
+- Database access tests
+- AI workflow tests
+- Voice gateway tests
+- Customer Support tests
+- Channel integration tests
+- Frontend component tests
+- End-to-end workflow tests
+- Container configuration validation
+
+### Backend Test Example
+
+```bash
+cd services/api
+python -m pytest
+```
+
+### Voice Test Example
+
+```bash
+cd services/voice
+python -m pytest tests
+```
+
+Run tests using the dependencies and environment configured for each service. Some tests require external integrations, database fixtures, or local speech models.
 
 ---
 
-## Ownership
+## Deployment
 
-**Product:** TechyHR One  
-**Organization:** Techy Fellow Limited  
-**Repository:** https://github.com/techyfellow/TechyHR-One  
-**Brand accent:** #16C2FF  
-**Document:** Master Product & System Architecture Overview, v1.0 (planning baseline)
+TechyHR One is structured to support local development and containerized deployment.
 
-*Workday, Oracle, SAP, Salesforce, Zendesk, Five9, and other vendor names are used for industry context only. TechyHR One is an independent planned product and is not affiliated with these vendors.*
+### Deployment Considerations
+
+- Environment-specific configuration
+- Managed database services
+- Persistent database volumes
+- Centralized identity management
+- HTTPS termination
+- Secure integration credentials
+- Background worker reliability
+- Application health checks
+- Database backup and recovery
+- Centralized logs and monitoring
+- Resource limits and capacity planning
+- SIP network security and RTP configuration
+- Tenant-aware operational controls
+
+### Production Architecture Concept
+
+```text
+                  Internet
+                     |
+                     v
+             HTTPS / Reverse Proxy
+                     |
+            +--------+--------+
+            |                 |
+            v                 v
+       Admin Web        Customer Portal
+            |                 |
+            +--------+--------+
+                     |
+                     v
+              API Services
+                     |
+        +------------+-------------+
+        |            |             |
+        v            v             v
+      HRMS       Customer        AI Agents
+                 Support
+        |            |             |
+        +------------+-------------+
+                     |
+                     v
+              PostgreSQL
+                     |
+             Redis / Workers
+
+External SIP / PBX
+        |
+        v
+   Voice Gateway
+        |
+        v
+ Speech + AI Services
+```
+
+Production infrastructure should be configured for the organization's scale, security needs, provider contracts, and operational requirements.
+
+---
+
+## Integration Architecture
+
+TechyHR One uses modular integration boundaries so external providers can be configured independently of the core business logic.
+
+| Integration | Purpose |
+|---|---|
+| Groq | AI model inference |
+| Meta WhatsApp Cloud API | WhatsApp messaging |
+| Facebook Messenger | Customer conversations |
+| Instagram | Social messaging |
+| Gmail | Email communication |
+| Shopify | E-commerce context |
+| WooCommerce | E-commerce context |
+| Pathao | Courier operations |
+| Steadfast | Courier operations |
+| SIP / PBX Providers | Voice connectivity |
+| Keycloak | Identity management |
+
+Not every integration is automatically active in a new deployment. Provider-specific credentials, permissions, webhooks, and other configuration may be required.
+
+---
+
+## Data Management
+
+The data architecture centers on PostgreSQL and tenant-aware application models.
+
+### Data Domains
+
+- Organizations and tenants
+- Users and roles
+- Employee records
+- HR business objects
+- Customer profiles
+- Support conversations
+- Tickets and assignments
+- AI agent operations
+- Voice call sessions
+- Voice call events
+- Integration configuration
+- Workflow execution records
+- Audit events
+
+### Database Migrations
+
+Schema changes should be managed through the project's Alembic migration configuration.
+
+Before applying migrations:
+
+1. Review the current schema and migration head.
+2. Back up production data.
+3. Validate the migration against a non-production database.
+4. Verify tenant isolation policies.
+5. Apply the migration through the appropriate deployment workflow.
+
+---
+
+## Observability & Operations
+
+TechyHR One's operational architecture considers:
+
+- Application logs
+- API request failures
+- Background task execution
+- AI workflow execution
+- Voice call state transitions
+- RTP and audio pipeline diagnostics
+- Customer support activity
+- Human handover events
+- Integration delivery failures
+- Database health
+- Service availability
+- Audit records
+
+Production deployments should implement appropriate monitoring, alerting, log retention, and access controls.
+
+---
+
+## Engineering Principles
+
+TechyHR One follows these engineering principles:
+
+**Modularity** — Business domains remain independently maintainable.
+
+**Tenant Isolation** — Organization boundaries are enforced across relevant services and data operations.
+
+**AI with Human Control** — Automated decisions are paired with validation and escalation where necessary.
+
+**Operational Reliability** — Background processing, state transitions, and error handling are treated as first-class concerns.
+
+**Security by Design** — Access control and credential management are integrated into the architecture.
+
+**Extensibility** — New communication channels, AI providers, and business integrations can be added through clearly defined service boundaries.
+
+**Maintainability** — Shared contracts, tests, documentation, and consistent development patterns help keep the platform manageable as it grows.
+
+---
+
+## Roadmap & Extensibility
+
+The architecture provides a foundation for continued development in areas such as:
+
+- Advanced HR intelligence
+- Expanded workflow automation
+- Additional AI agent capabilities
+- Enterprise knowledge retrieval
+- Broader omnichannel communication
+- Advanced workforce analytics
+- Voice agent management and call operations
+- Expanded commerce and courier connectivity
+- Dedicated enterprise infrastructure
+- Mobile-first administrative workflows
+- Operational monitoring and governance
+
+This section describes architectural expansion areas rather than a guarantee that every feature is enabled in each deployment.
+
+---
+
+## Repository & Contribution Workflow
+
+### Repository
+
+**GitHub:** https://github.com/shakhawwat/TechyHR-One
+
+### Branching
+
+The `main` branch is intended to contain the unified TechyHR One source code.
+
+Feature-specific branches may be used for isolated development, review, and integration when necessary.
+
+### Contribution Guidelines
+
+When proposing changes:
+
+1. Keep modifications focused on one domain or concern.
+2. Preserve existing API contracts unless a migration is planned.
+3. Include appropriate tests.
+4. Validate tenant isolation and authorization behavior.
+5. Avoid hardcoded secrets and sensitive sample data.
+6. Update documentation where necessary.
+7. Review the impact on shared services and dependent modules.
+
+### Issue Reporting
+
+When reporting a bug, include:
+
+- A clear problem description
+- Affected application or service
+- Steps to reproduce
+- Expected behavior
+- Actual behavior
+- Relevant sanitized logs
+- Environment information
+
+Do not include real API keys, credentials, customer data, or private infrastructure details in public issues.
+
+---
+
+## Project Vision
+
+TechyHR One aims to establish a unified enterprise operations environment in which human resource management, customer communication, intelligent agents, and operational automation work together through a common platform.
+
+Its long-term architectural direction emphasizes:
+
+**Unified Business Operations. Intelligent Automation. Human Oversight. Scalable Enterprise Software.**
+
+---
+
+<div align="center">
+
+### TechyHR One
+
+**Enterprise AI-Native HRMS • Omnichannel Support • AI Voice • Intelligent Automation**
+
+[Back to Top](#techyhr-one)
+
+</div>
