@@ -1,0 +1,24 @@
+# Local environments and secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Node / Next
+node_modules/
+.next/
+coverage/
+dist/
+out/
+test-results/
+
+# Local audit artifacts
+*.tsbuildinfo
+
+# Local credentials
+secrets/

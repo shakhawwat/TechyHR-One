@@ -1,0 +1,6 @@
+Search Scope: repository excluding node_modules, .next, .venv, backups
+Findings:
+- frontend/README.md:10 documentation
+- frontend/README.md:19 documentation
+Action Taken:
+- Updated frontend/README.md to use relative paths instead of stale absolute Desktop paths.

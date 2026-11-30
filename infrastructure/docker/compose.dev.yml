@@ -1,0 +1,39 @@
+services:
+  # SupportOps Backend API (FastAPI)
+  customer-support-backend:
+    image: customer-support-backend:latest
+    container_name: customer-support-backend
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://supportops:supportops_password@supportops-postgres:5432/supportops_db
+      - REDIS_URL=redis://supportops-redis:6379/0
+      - JWT_SECRET_KEY=dev-supportops-jwt-secret-key-32-bytes-long!
+      - GROQ_API_KEY=
+      - KEYCLOAK_ISSUER=http://keycloak:8080/realms/techyhr-dev
+      - KEYCLOAK_AUDIENCE=techyhr-local-admin
+      - LOG_LEVEL=INFO
+    networks:
+      - techyhr_access
+    depends_on:
+      - supportops-postgres
+      - supportops-redis
+    ports:
+      - "8000:8000"
+
+  # SupportOps Frontend (Next.js)
+  customer-support-frontend:
+    image: customer-support-frontend:latest
+    container_name: customer-support-frontend
+    restart: unless-stopped
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=/customer-support-api
+      - PORT=3000
+    networks:
+      - techyhr_access
+    ports:
+      - "3001:3000"
+
+networks:
+  techyhr_access:
+    external: true
+    name: techyhr-one-dev_techyhr_access

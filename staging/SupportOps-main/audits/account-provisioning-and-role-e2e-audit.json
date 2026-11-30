@@ -1,0 +1,230 @@
+{
+  "audit_date": "2026-08-01",
+  "repository": "/home/mithon-hossain/projects/supportops-ai",
+  "branch": "docs/production-handover",
+  "commit": "06ed33d0a9d67a30961c6e780062456ab69d9143",
+  "mode": "Final P0 remediation verification from a clean remote worktree",
+  "classification": "Development in progress",
+  "issue_summary": {
+    "active_total": 12,
+    "remediated": 2,
+    "p0": 0,
+    "p1": 4,
+    "p2": 6,
+    "p3": 2,
+    "release_blockers": 9
+  },
+  "verification": {
+    "services": {
+      "compose_runtime": "Docker CLI emulated by Podman",
+      "postgres_health": "/var/run/postgresql:5432 - accepting connections",
+      "redis_health": "PONG",
+      "sandbox_blocker": "DB engine.connect and Playwright webServer readiness were blocked inside sandbox network namespace; reruns outside sandbox passed."
+    },
+    "backend": {
+      "compileall": "passed",
+      "ruff": "passed",
+      "focused_integration": {
+        "command": "pytest -q tests/integration/test_users.py tests/integration/test_internal_notes.py tests/integration/test_auth.py tests/integration/test_authorization.py tests/test_fixture_isolation.py",
+        "passed": 32,
+        "failed": 0,
+        "duration_seconds": 11.99
+      },
+      "full_suite": {
+        "command": "pytest -q",
+        "passed": 373,
+        "failed": 0,
+        "duration_seconds": 326.26
+      },
+      "final_clean_worktree": {
+        "commit": "06ed33d0a9d67a30961c6e780062456ab69d9143",
+        "source": "origin/docs/production-handover",
+        "compileall": "passed",
+        "ruff": "passed",
+        "focused_authorization_suite": {
+          "passed": 53,
+          "failed": 0,
+          "duration_seconds": 128.43
+        },
+        "full_suite": {
+          "passed": 397,
+          "failed": 0,
+          "duration_seconds": 373.44
+        },
+        "alembic_head": "9f1a2b3c4d5e",
+        "alembic_upgrade_head": "passed",
+        "single_alembic_head": true,
+        "clean_git_status": true
+      }
+    },
+    "frontend": {
+      "api_types": "passed",
+      "lint": {
+        "errors": 0,
+        "warnings": 19,
+        "status": "passed"
+      },
+      "typecheck": "passed",
+      "focused_unit": {
+        "test_files_passed": 7,
+        "tests_passed": 36,
+        "failed": 0,
+        "duration_seconds": 5.88
+      },
+      "focused_e2e": {
+        "passed": 12,
+        "failed": 0,
+        "duration": "1.4m",
+        "sandbox_first_run": "failed with webServer timeout",
+        "rerun_outside_sandbox": "passed"
+      }
+    },
+    "probe_cleanup": {
+      "deleted_exact_temporary_audit_users": 4
+    },
+    "previous_exploit_probe": [
+      {
+        "role_requested": "customer",
+        "status": 201,
+        "role_returned": "customer"
+      },
+      {
+        "role_requested": "support_agent",
+        "status": 201,
+        "role_returned": "support_agent"
+      },
+      {
+        "role_requested": "supervisor",
+        "status": 201,
+        "role_returned": "supervisor"
+      },
+      {
+        "role_requested": "administrator",
+        "status": 201,
+        "role_returned": "administrator"
+      }
+    ],
+    "current_adversarial_proof": {
+      "anonymous_create_any_role": "401 for customer, support_agent, supervisor, administrator",
+      "customer_create_privileged_roles": "403 for support_agent, supervisor, administrator",
+      "support_agent_create_privileged_roles": "403 for support_agent, supervisor, administrator",
+      "supervisor_create_support_agent": "201",
+      "supervisor_create_supervisor_or_administrator": "403",
+      "administrator_create_all_roles": "201 for customer, support_agent, supervisor, administrator",
+      "generic_user_detail": "401 anonymous; 403 customer/support_agent/supervisor; 200 administrator",
+      "non_admin_role_change_or_deactivation": "403",
+      "inactive_login": "403",
+      "stale_token_after_deactivation": "401",
+      "role_change_reflected_by_auth_me": "200 with updated role"
+    }
+  },
+  "direct_answers": {
+    "administrator_can_create_or_invite_supervisor": "Partially Implemented",
+    "administrator_supervisor_workflow_ui": "Missing",
+    "backend_user_creation_securely_protected": "Yes for the confirmed P0",
+    "supervisor_can_create_or_invite_support_agent": "Partially Implemented",
+    "supervisor_agent_workflow_ui": "Missing for account provisioning",
+    "supervisor_can_create_agent_profile": "Implemented",
+    "supervisor_can_assign_queue_membership": "Implemented",
+    "new_agent_can_activate_and_login": "Partially Implemented",
+    "assigned_agent_can_see_tickets": "Implemented",
+    "assigned_agent_can_respond": "Implemented",
+    "supervisor_can_approve_sensitive_actions": "Implemented",
+    "complete_hierarchy_e2e": "Not complete; P0 is closed but lifecycle UX remains missing",
+    "only_apis": [
+      "user creation",
+      "agent profile creation",
+      "assignment mutations",
+      "approval decisions",
+      "draft/internal note primitives"
+    ],
+    "only_seed_or_test_setup": [
+      "test admin bootstrap through service helper",
+      "administrator bootstrap through explicit non-HTTP script"
+    ],
+    "missing": [
+      "staff invitation",
+      "one-time setup tokens",
+      "password reset/change",
+      "activation/deactivation UI",
+      "role-change UI",
+      "account audit history",
+      "lockout",
+      "offboarding",
+      "complete admin-only user management UI"
+    ],
+    "insecure": [
+      "placeholder secret defaults",
+      "localStorage bearer tokens",
+      "missing login throttling",
+      "missing production attachment controls",
+      "missing audit logs"
+    ],
+    "current_failures": [
+      "No backend verification gate failed after remediation."
+    ],
+    "production_ready": "No"
+  },
+  "endpoint_audit": [
+    {
+      "method": "POST",
+      "path": "/users",
+      "authentication": "Bearer token",
+      "allowed_callers": "Administrator all roles; supervisor support_agent only",
+      "roles_assignable": [
+        "customer",
+        "support_agent",
+        "supervisor",
+        "administrator"
+      ],
+      "public_callers_can_choose_role": false,
+      "password_supplied_by_admin_or_caller": true,
+      "invitation_or_setup_token": false,
+      "activation_supported": false,
+      "audit_events": false,
+      "frontend_consumer": "No production provisioning UI; test/E2E setup uses endpoint.",
+      "severity": "Remediated P0"
+    },
+    {
+      "method": "GET",
+      "path": "/users/{user_id}",
+      "authentication": "Bearer token",
+      "allowed_callers": "Administrator",
+      "roles_assignable": [],
+      "public_callers_can_choose_role": false,
+      "password_supplied_by_admin_or_caller": false,
+      "invitation_or_setup_token": false,
+      "activation_supported": false,
+      "audit_events": false,
+      "frontend_consumer": "No verified production UI",
+      "severity": "Remediated P1"
+    }
+  ],
+  "production_readiness": {
+    "postgres": "Local Compose only",
+    "redis": "Local Compose only",
+    "backend_deployment": "Missing production target",
+    "frontend_deployment": "Missing production target",
+    "ollama": "Documented dependency; no production service target",
+    "reverse_proxy": "Missing",
+    "tls": "Missing",
+    "secrets_manager": "Missing",
+    "attachment_storage": "Local filesystem only",
+    "monitoring": "Missing",
+    "alerting": "Missing",
+    "automated_migrations": "Missing",
+    "backups": "Documentation only; no verified restore drill"
+  },
+  "files_created_or_updated": [
+    "audits/account-provisioning-and-role-e2e-audit.md",
+    "audits/account-provisioning-and-role-e2e-audit.json",
+    "audits/role-capability-matrix.md",
+    "audits/production-blocker-register.md"
+  ],
+  "p0_security_closure": {
+    "public_privileged_account_creation": "closed",
+    "customer_staff_only_message_disclosure": "closed",
+    "response_draft_authorization_and_approval_bypass": "closed",
+    "authoritative_approval_binding": "verified"
+  }
+}

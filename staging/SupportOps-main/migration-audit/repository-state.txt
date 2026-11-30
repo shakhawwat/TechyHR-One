@@ -1,0 +1,85 @@
+Timestamp: 2026-07-17T23:55:42+06:00
+Root Path: /home/mithon-hossain/projects/supportops-ai
+
+Top-level Listing:
+total 28
+drwxrwxr-x  9 mithon-hossain mithon-hossain 4096 Jul 17 23:56 .
+drwxrwxr-x 45 mithon-hossain mithon-hossain 4096 Jul 16 22:55 ..
+dr-xr-xr-x  2 mithon-hossain mithon-hossain   40 Jul 17 23:56 .agents
+dr-xr-xr-x  2 mithon-hossain mithon-hossain   40 Jul 17 23:56 .codex
+dr-xr-xr-x  2 mithon-hossain mithon-hossain   40 Jul 17 23:56 .git
+drwxrwxr-x  8 mithon-hossain mithon-hossain 4096 Jul 16 23:33 backend
+drwxrwxr-x  2 mithon-hossain mithon-hossain 4096 Jul 14 18:07 backups
+-rw-rw-r--  1 mithon-hossain mithon-hossain  896 Jul 14 18:07 docker-compose.yml
+drwxrwxr-x  9 mithon-hossain mithon-hossain 4096 Jul 16 20:42 frontend
+drwxrwxr-x  2 mithon-hossain mithon-hossain 4096 Jul 17 23:56 migration-audit
+
+Root Git Status:
+command: git status --short --branch
+exit_code: 128
+stdout:
+(none)stderr:
+fatal: not a git repository (or any of the parent directories): .git
+
+Frontend Git Repository Status:
+command: git status --short --branch
+exit_code: 0
+stdout:
+## main
+ M README.md
+ M next.config.ts
+ M package-lock.json
+ M package.json
+ M src/app/globals.css
+ M src/app/layout.tsx
+ M src/app/page.tsx
+ M tsconfig.json
+?? openapi.json
+?? playwright.config.ts
+?? src/app/dashboard/
+?? src/app/forbidden/
+?? src/app/login/
+?? src/components/
+?? src/config/
+?? src/features/
+?? src/hooks/
+?? src/lib/
+?? src/providers/
+?? src/types/
+?? test-results/
+?? tests/
+?? vitest.config.ts
+stderr:
+(none)
+Frontend Branch:
+main
+Frontend Remotes:
+(none)Current Database Backup:
+supportops_db_before_pgvector_20260714_180726.dump
+
+Alembic Migrations:
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/09a3b3aa3a81_create_agent_runs_steps_and_approval_.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/0dd6efa35028_create_users_table.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/1f2e3d4c5b6a_add_conversation_memory.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/2a3b4c5d6e7f_add_evaluation_dashboard.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/5243b931ab93_add_shipment_events.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/5ecb9222d8f9_create_tickets_conversations_and_.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/6097faa714ed_create_customers_table.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/6b0105058a04_convert_customer_metadata_to_jsonb.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/87049ab54953_add_embeddings_to_knowledge_chunks.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/8ca04b0cd3ea_create_orders_and_order_items_tables.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/a7c3f9e8d2b1_add_assignment_management.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/b8d4f7a91c2e_add_internal_notifications.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/c9e1a2b3d4f5_add_ticket_lifecycle.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/cf81472fd0ed_create_knowledge_documents_and_chunks.py
+/home/mithon-hossain/projects/supportops-ai/backend/alembic/versions/d9a7aa586504_add_tracking_number_to_orders.py
+
+Lockfile and Requirements Checksums:
+5a62f847d3a29d7c49dbd3e101933c7a29ceb041612af84adbcc46fedf706769  /home/mithon-hossain/projects/supportops-ai/frontend/package-lock.json
+b5b07e061e1d98106d677e497ba8699f8c3f483134db4c5b84e0204d36c14774  /home/mithon-hossain/projects/supportops-ai/frontend/package.json
+1561c91a2ac016be0abf4578b9d7ba3869eb9166a64e6a2c295e10e7b78d9bf7  /home/mithon-hossain/projects/supportops-ai/backend/requirements.txt
+
+Archive Inspection Note:
+/home/mithon-hossain/projects/supportops-ai.zip contains frontend/.git and only an empty-looking root .git directory listing:
+        0  2026-07-16 20:37   supportops-ai/.git/
+

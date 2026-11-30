@@ -1,0 +1,16 @@
+/home/mithon-hossain/projects/supportops-ai/backend/.venv/bin/python
+/home/mithon-hossain/projects/supportops-ai/backend/.venv/bin/pytest
+Python 3.13.7
+pytest 9.1.1
+sqlalchemy 2.0.51
+asyncpg 0.31.0
+psycopg not installed
+greenlet 3.5.3
+pytest 9.1.1
+pytest-asyncio 1.4.0
+fastapi 0.139.0
+starlette 0.47.3
+httpx 0.28.1
+anyio 4.14.2
+bcrypt not installed
+passlib not installed

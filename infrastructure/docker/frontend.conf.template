@@ -1,0 +1,47 @@
+server {
+  listen 8080;
+  server_name _;
+  root /usr/share/nginx/html;
+  index index.html;
+
+  resolver 127.0.0.11 valid=30s ipv6=off;
+
+  location = /healthz { access_log off; add_header Content-Type text/plain; return 200 'ok'; }
+  
+  # TechyHR One Core API
+  location /api/ {
+    proxy_pass ${API_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+  # Customer Support Backend API
+  location ^~ /customer-support-api/ {
+    set $backend_upstream http://customer-support-backend:8000;
+    rewrite ^/customer-support-api/(.*)$ /$1 break;
+    proxy_pass $backend_upstream;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+  # Customer Support Next.js Frontend
+  location ^~ /customer-support {
+    set $frontend_upstream http://customer-support-frontend:3000;
+    proxy_pass $frontend_upstream;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+  location /assets/ { try_files $uri =404; expires 1y; add_header Cache-Control "public, immutable"; }
+  location / { try_files $uri $uri/ /index.html; }
+}

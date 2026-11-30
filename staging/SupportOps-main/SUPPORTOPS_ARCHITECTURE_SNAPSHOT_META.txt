@@ -1,0 +1,65 @@
+Branch: firebase-auth-frontend
+HEAD: c3d888d10a3a447ee2e3e8e6401351a9f7ba2fbb
+
+ M PROJECT_STATUS.md
+ M backend/.env.example
+ M backend/app/api/router.py
+ M backend/app/api/v1/storage.py
+ M backend/app/core/config.py
+ M backend/app/core/model_registry.py
+ M backend/app/models/__init__.py
+ M backend/app/models/user.py
+ M backend/app/schemas/workspace.py
+ M backend/app/services/embedding.py
+ M backend/app/services/llm.py
+ M backend/app/services/storage.py
+ M backend/app/services/support_request.py
+ M backend/app/services/workspace.py
+ M backend/requirements.txt
+ M backend/tests/integration/test_support_requests.py
+ M backend/tests/integration/test_workspace.py
+ M docs/api/ai-assistance.md
+ M docs/architecture/authentication-and-rbac.md
+ M docs/architecture/system-overview.md
+ M docs/handover/devops-engineer.md
+ M docs/operations/deployment.md
+ M docs/operations/environment-variables.md
+ M docs/security/authorization-boundaries.md
+ M docs/services/ollama-and-llm.md
+ M frontend/src/app/dashboard/tickets/[ticketId]/workspace/page.tsx
+ M frontend/src/app/support/page.tsx
+ M frontend/src/app/support/tickets/[ticketId]/page.tsx
+ M frontend/src/components/chat/chat-composer.tsx
+ M frontend/src/components/chat/chat-header.tsx
+ M frontend/src/components/chat/chat-shell.tsx
+ M frontend/src/hooks/use-ticket-events.ts
+ M frontend/src/lib/api/client.ts
+ M frontend/src/types/api.generated.ts
+ M frontend/src/types/domain.ts
+ M frontend/tests/api-client.test.ts
+ M frontend/tests/customer-portal-pages.test.tsx
+ M frontend/tests/role-navigation.test.tsx
+ M frontend/tests/support-page.test.tsx
+ M frontend/tests/workspace-page.test.tsx
+?? SUPPORTOPS_ARCHITECTURE_SNAPSHOT_META.txt
+?? backend/.dockerignore
+?? backend/Dockerfile
+?? backend/alembic/versions/a7b8c9d0e1f2_add_platform_access.py
+?? backend/app/api/v1/platform.py
+?? backend/app/core/platform_auth.py
+?? backend/app/models/platform_access.py
+?? backend/app/repositories/platform_access.py
+?? backend/app/schemas/platform.py
+?? backend/requirements-ml.txt
+?? backend/scripts/grant_platform_admin.py
+?? backend/tests/integration/test_platform_control_plane.py
+?? backend/tests/test_embedding_dependencies.py
+?? backend/tests/test_llm_providers.py
+?? backend/tests/test_storage_service.py
+?? docs/handover/devops-network-contract.md
+?? frontend/.dockerignore
+?? frontend/Dockerfile
+?? frontend/src/app/platform/
+?? frontend/src/components/platform/
+?? frontend/src/lib/api/platform.ts
+?? frontend/tests/platform-console.test.tsx
