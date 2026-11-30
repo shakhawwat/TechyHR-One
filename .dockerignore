@@ -1,0 +1,12 @@
+**/.env
+**/.env.*
+!infrastructure/docker/.env.docker.example
+**/.git
+**/.venv*
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+**/dist
+**/*.pyc
+backups
+services/voice/models

@@ -1,0 +1,16 @@
+FROM node:22-alpine AS builder
+WORKDIR /build
+COPY apps/web/package*.json ./
+RUN npm ci
+COPY apps/web ./
+ARG VITE_OIDC_ISSUER=http://127.0.0.1:8180/realms/techyhr-dev
+ARG VITE_OIDC_CLIENT_ID=techyhr-local-admin
+ARG VITE_TENANT_ID=33f45006-6d99-4934-a88c-3f8c11d8a27d
+ENV VITE_OIDC_ISSUER=$VITE_OIDC_ISSUER VITE_OIDC_CLIENT_ID=$VITE_OIDC_CLIENT_ID VITE_TENANT_ID=$VITE_TENANT_ID
+RUN npm run build
+
+FROM nginx:1.27-alpine
+COPY infrastructure/docker/frontend.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=builder /build/dist /usr/share/nginx/html
+EXPOSE 8080
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=6 CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1

@@ -1,39 +1,203 @@
-services:
-  # SupportOps Backend API (FastAPI)
-  customer-support-backend:
-    image: customer-support-backend:latest
-    container_name: customer-support-backend
-    restart: unless-stopped
-    environment:
-      - DATABASE_URL=postgresql+asyncpg://supportops:supportops_password@supportops-postgres:5432/supportops_db
-      - REDIS_URL=redis://supportops-redis:6379/0
-      - JWT_SECRET_KEY=dev-supportops-jwt-secret-key-32-bytes-long!
-      - GROQ_API_KEY=
-      - KEYCLOAK_ISSUER=http://keycloak:8080/realms/techyhr-dev
-      - KEYCLOAK_AUDIENCE=techyhr-local-admin
-      - LOG_LEVEL=INFO
-    networks:
-      - techyhr_access
-    depends_on:
-      - supportops-postgres
-      - supportops-redis
-    ports:
-      - "8000:8000"
+name: techyhr-one-dev
 
-  # SupportOps Frontend (Next.js)
-  customer-support-frontend:
-    image: customer-support-frontend:latest
-    container_name: customer-support-frontend
-    restart: unless-stopped
+services:
+  postgres:
+    image: postgres:17.6-alpine
     environment:
-      - NEXT_PUBLIC_API_BASE_URL=/customer-support-api
-      - PORT=3000
-    networks:
-      - techyhr_access
+      POSTGRES_DB: ${POSTGRES_DB:-techyhr}
+      POSTGRES_USER: ${POSTGRES_OWNER_USER:-techyhr_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?set POSTGRES_OWNER_PASSWORD in .env.docker}
+      POSTGRES_RUNTIME_USER: techyhr_runtime
+      POSTGRES_RUNTIME_PASSWORD: ${POSTGRES_RUNTIME_PASSWORD:?set POSTGRES_RUNTIME_PASSWORD in .env.docker}
+    volumes:
+      - techyhr_postgres_data:/var/lib/postgresql/data
+      - ./init-runtime-role.sh:/docker-entrypoint-initdb.d/10-runtime-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [techyhr_private]
+    restart: unless-stopped
+
+  postgres_access:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.postgres-proxy
+    command: ["TCP-LISTEN:5432,fork,reuseaddr", "TCP:postgres:5432"]
+    ports: ["127.0.0.1:${POSTGRES_PORT:-55432}:5432"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "socat", "-T1", "-", "TCP:postgres:5432"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks: [techyhr_private, techyhr_access]
+    restart: unless-stopped
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.7
+    command: ["start-dev", "--http-port=8080"]
+    env_file: ../../services/keycloak/.env
+    environment:
+      KC_HEALTH_ENABLED: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME: http://127.0.0.1:8180
+      KC_HOSTNAME_STRICT: "true"
+    ports: ["127.0.0.1:8180:8080"]
+    volumes: ["techyhr_keycloak_data:/opt/keycloak/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+    networks: [techyhr_private, techyhr_access]
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.api
+    env_file:
+      - ../../services/voice/.env
+      - ../../services/api/.env
+    environment:
+      WHATSAPP_MESSAGING_ENABLED: ${WHATSAPP_MESSAGING_ENABLED:-false}
+      OIDC_INTERNAL_BASE_URL: http://keycloak:8080/realms/techyhr-dev
+      # Voice replies use a much smaller budget; structured AI draft JSON needs its own.
+      GROQ_MAX_OUTPUT_TOKENS: ${AI_GROQ_MAX_OUTPUT_TOKENS:-256}
+      VOICE_GATEWAY_HOST: voice
+      VOICE_GATEWAY_PORT: 5062
+    ports: ["127.0.0.1:8090:8090"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      keycloak: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/api/v1/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    networks: [techyhr_private, techyhr_access]
+    restart: unless-stopped
+
+  ai_worker:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.api
+    env_file:
+      - ../../services/voice/.env
+      - ../../services/api/.env
+    environment:
+      WHATSAPP_MESSAGING_ENABLED: ${WHATSAPP_MESSAGING_ENABLED:-false}
+      GROQ_MAX_OUTPUT_TOKENS: ${AI_GROQ_MAX_OUTPUT_TOKENS:-256}
+    command:
+      - python
+      - scripts/run_ai_worker.py
+      - --tenant-id
+      - ${TECHYHR_AI_TENANT_ID:-33f45006-6d99-4934-a88c-3f8c11d8a27d}
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks: [techyhr_private, techyhr_access]
+    restart: unless-stopped
+
+  delivery_worker:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.api
+    env_file:
+      - ../../services/voice/.env
+      - ../../services/api/.env
+    environment:
+      WHATSAPP_MESSAGING_ENABLED: ${WHATSAPP_MESSAGING_ENABLED:-false}
+      GROQ_MAX_OUTPUT_TOKENS: ${AI_GROQ_MAX_OUTPUT_TOKENS:-256}
+    command:
+      - python
+      - scripts/run_whatsapp_delivery_worker.py
+      - --tenant-id
+      - ${TECHYHR_AI_TENANT_ID:-33f45006-6d99-4934-a88c-3f8c11d8a27d}
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks: [techyhr_private, techyhr_access]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.frontend
+      args:
+        VITE_OIDC_ISSUER: http://127.0.0.1:8180/realms/techyhr-dev
+        VITE_OIDC_CLIENT_ID: techyhr-local-admin
+        VITE_TENANT_ID: ${TECHYHR_AI_TENANT_ID:-33f45006-6d99-4934-a88c-3f8c11d8a27d}
+    environment:
+      API_UPSTREAM: http://api:8090
+    ports: ["127.0.0.1:${FRONTEND_PORT:-3000}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [techyhr_access]
+    restart: unless-stopped
+
+  voice:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.voice
+    env_file:
+      - ../../services/voice/.env
+      - ../../services/api/.env
+    environment:
+      SIP_HOST: 0.0.0.0
+      SIP_PORT: 5062
+      SIP_ADVERTISED_HOST: 127.0.0.1
+      RTP_PORT_START: 10000
+      RTP_PORT_END: 10050
+      BRILLIANT_BUSINESS_NUMBER: "09658634099"
+      DEFAULT_TENANT_ID: ${TECHYHR_AI_TENANT_ID:-33f45006-6d99-4934-a88c-3f8c11d8a27d}
+      DATABASE_URL: postgresql+asyncpg://techyhr_runtime:local-runtime-step02@postgres:5432/techyhr
     ports:
-      - "3001:3000"
+      - "127.0.0.1:5062:5062/udp"
+      - "127.0.0.1:10000-10050:10000-10050/udp"
+    volumes:
+      - ../../services/voice/voice_service:/app/voice_service:ro
+      - ../../services/voice/models:/app/models:ro
+      - ../../services/voice/input-en.wav:/app/audio/input-en.wav:ro
+      - ../../services/voice/input-bn.wav:/app/audio/input-bn.wav:ro
+      - ../../services/voice/response-en.wav:/app/audio/response-en.wav:ro
+      - ../../services/voice/response-bn.wav:/app/audio/response-bn.wav:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-m", "voice_service.gateway.healthcheck", "127.0.0.1", "5062"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks: [techyhr_private, techyhr_access]
+    restart: unless-stopped
 
 networks:
+  techyhr_private:
+    internal: true
   techyhr_access:
+    driver: bridge
+
+volumes:
+  techyhr_postgres_data:
     external: true
-    name: techyhr-one-dev_techyhr_access
+    name: docker_techyhr_postgres_data
+  techyhr_keycloak_data:
+    external: true
+    name: docker_techyhr_keycloak_data

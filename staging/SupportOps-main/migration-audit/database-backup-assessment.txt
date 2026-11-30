@@ -1,8 +1,0 @@
-Backup File: backups/supportops_db_before_pgvector_20260714_180726.dump
-Format: PostgreSQL custom database dump (v1.16-0)
-pg_restore_list: success
-Archive Timestamp: 2026-07-14 12:07:26 +06
-Approximate Coverage: core early-domain tables only (users, customers, orders, tickets, conversations, messages, agent_runs, agent_steps, approval_requests, knowledge_documents, knowledge_chunks, alembic_version)
-Missing From Dump: evaluation dashboard tables, assignment tables, internal notifications, shipment events, ticket lifecycle tables, memory tables, and later schema additions introduced by later migrations
-Migration Timing Assessment: predates later migrations after knowledge/evaluation work; not suitable as a full current-environment recovery backup
-Current Recovery Suitability: usable only as a partial historical backup for an earlier schema state

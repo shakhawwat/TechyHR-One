@@ -1,43 +1,31 @@
-
-# Secrets
+# Environment and secrets
 .env
 .env.*
 !.env.example
-!.env.*.example
 *.pem
 *.key
+*.crt
 *.p12
-*.pfx
 
-# Dependencies and build output
-node_modules/
-.next/
-dist/
-build/
-coverage/
+# Python
+__pycache__/
+*.py[cod]
 .venv/
 venv/
-__pycache__/
 .pytest_cache/
-.dart_tool/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
 
-# Runtime data
-*.db
-*.sqlite
-*.sqlite3
-*.dump
-*.bak
+# Local runtime
+*.log
+*.pid
+.coverage
+htmlcov/
 backups/
-uploads/
-logs/
+infrastructure/docker/.env.docker
 
-# Large local AI models
-*.onnx
-*.pt
-*.pth
-*.gguf
-*.safetensors
-
-# Archives
-*.zip
-*.tar.gz
+# Downloaded local inference models
+services/voice/models/

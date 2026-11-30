@@ -1,13 +1,11 @@
 #!/bin/sh
-set -e
+set -eu
 
-psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
-    DO \$\$
-    BEGIN
-        IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = '$POSTGRES_RUNTIME_USER') THEN
-            CREATE ROLE "$POSTGRES_RUNTIME_USER" WITH LOGIN PASSWORD '$POSTGRES_RUNTIME_PASSWORD';
-        END IF;
-    END
-    \$\$;
-    GRANT ALL PRIVILEGES ON DATABASE "$POSTGRES_DB" TO "$POSTGRES_RUNTIME_USER";
-EOSQL
+psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+  --set=runtime_user="$POSTGRES_RUNTIME_USER" \
+  --set=runtime_password="$POSTGRES_RUNTIME_PASSWORD" <<'SQL'
+SELECT format(
+  'CREATE ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS',
+  :'runtime_user', :'runtime_password'
+) WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = :'runtime_user') \gexec
+SQL

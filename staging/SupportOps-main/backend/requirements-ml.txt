@@ -1,9 +1,0 @@
-# Optional local semantic embedding dependencies.
-#
-# Install this file only for deployments that explicitly select:
-# EMBEDDING_PROVIDER=local
-# EMBEDDING_PROVIDER=sentence-transformers
-#
-# The default FastAPI production image intentionally does not install this
-# file so torch/CUDA dependencies are excluded from normal API runtime.
-sentence-transformers>=3.0,<6.0

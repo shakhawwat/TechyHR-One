@@ -1,0 +1,20 @@
+FROM python:3.12-slim AS builder
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
+WORKDIR /build
+COPY services/api/pyproject.toml ./
+COPY services/api/app ./app
+RUN python -m venv /opt/venv && /opt/venv/bin/pip install --upgrade pip && /opt/venv/bin/pip install .
+
+FROM python:3.12-slim
+ENV PATH=/opt/venv/bin:$PATH PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN addgroup --system techyhr && adduser --system --ingroup techyhr --home /app techyhr
+COPY --from=builder /opt/venv /opt/venv
+WORKDIR /app
+COPY --chown=techyhr:techyhr services/api/alembic.ini ./
+COPY --chown=techyhr:techyhr services/api/alembic ./alembic
+COPY --chown=techyhr:techyhr services/api/scripts ./scripts
+COPY --chown=techyhr:techyhr infrastructure/docker/api-entrypoint.sh /usr/local/bin/api-entrypoint
+USER techyhr
+EXPOSE 8090
+ENTRYPOINT ["api-entrypoint"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8090"]

@@ -1,0 +1,14 @@
+{
+  "en": {
+    "leave policy": "Leave requests must follow your company's approved policy and manager workflow.",
+    "payslip": "Use the secure employee portal for your own payslip. I cannot access private payroll records here.",
+    "support hours": "Support hours depend on your organization's configured service schedule.",
+    "ticket status": "Please provide your verified case reference through an authenticated channel."
+  },
+  "bn": {
+    "ছুটির নীতি": "ছুটির আবেদন আপনার প্রতিষ্ঠানের অনুমোদিত নীতি ও ম্যানেজার অনুমোদন অনুসরণ করবে।",
+    "পে-স্লিপ": "নিজের পে-স্লিপ দেখতে নিরাপদ কর্মী পোর্টাল ব্যবহার করুন। এখানে ব্যক্তিগত বেতন তথ্য দেখা যায় না।",
+    "সহায়তার সময়": "সহায়তার সময় আপনার প্রতিষ্ঠানের নির্ধারিত সেবা সূচির উপর নির্ভর করে।",
+    "টিকিটের অবস্থা": "অনুমোদিত চ্যানেলে যাচাইকৃত কেস রেফারেন্স দিন।"
+  }
+}
